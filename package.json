@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@astrojs/node": "^10.1.4",
+    "@dotenvx/dotenvx": "^1.71.3",
     "@payloadcms/richtext-lexical": "^3.85.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.0",

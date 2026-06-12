@@ -1,5 +1,7 @@
-const PAYLOAD_URL = import.meta.env.PAYLOAD_URL || 'http://localhost:3000'
-const PAYLOAD_API_KEY = import.meta.env.PAYLOAD_API_KEY || ''
+import '@dotenvx/dotenvx/config'
+
+const PAYLOAD_URL = process.env.PAYLOAD_URL
+const PAYLOAD_API_KEY = process.env.PAYLOAD_API_KEY
 
 const headers = {
   Authorization: `users API-Key ${PAYLOAD_API_KEY}`,
