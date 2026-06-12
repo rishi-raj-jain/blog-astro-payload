@@ -1,0 +1,43 @@
+---
+export const prerender = false;
+
+import { getPost } from "../lib/payload";
+import Layout from "../layouts/Layout.astro";
+import { convertLexicalToHTML } from "@payloadcms/richtext-lexical/html";
+
+const { slug } = Astro.params;
+if (!slug) return Astro.redirect("/404");
+const post = await getPost(slug);
+const html = convertLexicalToHTML({ data: post.content });
+if (!post) return Astro.redirect("/404");
+---
+
+<Layout>
+  {
+    post.cover?.url && (
+      <img
+        src={post.cover.url}
+        alt={post.cover.alt || post.title}
+        class="w-full rounded-xl mb-8 object-cover h-72"
+      />
+    )
+  }
+  <h1 class="text-4xl font-bold mb-4">{post.title}</h1>
+  {
+    post.author?.name && (
+      <p class="text-sm text-gray-500 mb-6">by {post.author.name}</p>
+    )
+  }
+  {
+    post.tags?.length > 0 && (
+      <div class="flex gap-2 flex-wrap mb-8">
+        {post.tags.map((tag: any) => (
+          <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+            {tag.name}
+          </span>
+        ))}
+      </div>
+    )
+  }
+  <article class="prose max-w-none" set:html={html || ""} />
+</Layout>

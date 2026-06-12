@@ -1,0 +1,45 @@
+---
+export const prerender = false;
+
+import { getPosts } from "../lib/payload";
+import Layout from "../layouts/Layout.astro";
+
+const posts = await getPosts();
+---
+
+<Layout>
+  <h1 class="text-4xl font-bold mb-10">Blog</h1>
+  <ul class="space-y-10">
+    {
+      posts.map((post: any) => (
+        <li>
+          {post.cover?.url && (
+            <img
+              src={post.cover.url}
+              alt={post.cover.alt || post.title}
+              class="w-full rounded-xl mb-4 object-cover h-52"
+            />
+          )}
+          <a
+            href={`/${post.slug}`}
+            class="text-2xl font-semibold hover:underline"
+          >
+            {post.title}
+          </a>
+          {post.author?.name && (
+            <p class="mt-1 text-sm text-gray-500">by {post.author.name}</p>
+          )}
+          {post.tags?.length > 0 && (
+            <div class="mt-2 flex gap-2 flex-wrap">
+              {post.tags.map((tag: any) => (
+                <span class="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                  {tag.name}
+                </span>
+              ))}
+            </div>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Layout>
